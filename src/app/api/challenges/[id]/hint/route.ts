@@ -17,6 +17,29 @@ export async function POST(
       );
     }
 
+    const eventConfig = await prisma.eventConfig.findUnique({
+      where: { id: "global" },
+      select: { isPaused: true, endTime: true, pausedRemainingSeconds: true },
+    });
+    const eventEnded = eventConfig
+      ? eventConfig.isPaused
+        ? (eventConfig.pausedRemainingSeconds ?? 0) <= 0
+        : eventConfig.endTime.getTime() <= Date.now()
+      : false;
+
+    if (eventEnded) {
+      return NextResponse.json(
+        { error: "The competition has concluded. Hint unlocks are closed." },
+        { status: 403 }
+      );
+    }
+    if (eventConfig?.isPaused) {
+      return NextResponse.json(
+        { error: "The competition is currently paused. Hint unlocks are temporarily blocked." },
+        { status: 403 }
+      );
+    }
+
     const { hintId } = await req.json();
     if (!hintId) {
       return NextResponse.json({ error: "Hint ID is required." }, { status: 400 });

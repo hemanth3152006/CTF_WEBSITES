@@ -33,6 +33,10 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 Netlify will use its Next.js runtime for the App Router and API routes. The database remains external; Netlify does not persist a local database or uploaded files between deploys.
 
+## Support tickets
+
+Teams can use `/support` (also linked from the participant navigation) to raise a support ticket with a subject and detailed message. Organizers can review the queue from the **Support Tickets** tab in `/admin`, add a reply, and move tickets between open, in-progress, and resolved states. After updating the Prisma schema, run `npx prisma db push` against the deployment database before using this feature.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

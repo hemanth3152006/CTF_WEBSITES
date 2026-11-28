@@ -31,16 +31,24 @@ export async function POST(
     }
 
     // Verify Event Status (Active vs Paused vs Ended)
-    const eventConfig = await prisma.eventConfig.findUnique({ where: { id: "global" } });
-    if (eventConfig?.isPaused) {
+    const eventConfig = await prisma.eventConfig.findUnique({
+      where: { id: "global" },
+      select: { isPaused: true, endTime: true, pausedRemainingSeconds: true },
+    });
+    const eventEnded = eventConfig
+      ? eventConfig.isPaused
+        ? (eventConfig.pausedRemainingSeconds ?? 0) <= 0
+        : eventConfig.endTime.getTime() <= Date.now()
+      : false;
+    if (eventEnded) {
       return NextResponse.json(
-        { error: "The competition is currently PAUSED by organizers. Flag submissions are temporarily blocked." },
+        { error: "The competition has concluded. Flag submissions are closed." },
         { status: 403 }
       );
     }
-    if (eventConfig && !eventConfig.isPaused && Date.now() > eventConfig.endTime.getTime()) {
+    if (eventConfig?.isPaused) {
       return NextResponse.json(
-        { error: "The competition has concluded. Flag submissions are closed." },
+        { error: "The competition is currently PAUSED by organizers. Flag submissions are temporarily blocked." },
         { status: 403 }
       );
     }

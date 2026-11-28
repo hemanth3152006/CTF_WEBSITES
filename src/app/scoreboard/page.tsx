@@ -35,6 +35,7 @@ interface ScoreboardTeam {
 interface EventData {
   title: string;
   isFrozen: boolean;
+  isEnded: boolean;
   endTime?: string;
   startTime?: string;
 }
@@ -137,6 +138,11 @@ export default function ScoreboardPage() {
         {eventData?.isFrozen && (
           <div className="mt-5 flex items-center gap-2 border border-cyan-500/30 bg-cyan-950/30 p-3 text-xs text-cyan-300">
             <Snowflake className="h-4 w-4" /> SCOREBOARD FROZEN BY EVENT ORGANIZERS
+          </div>
+        )}
+        {eventData?.isEnded && (
+          <div className="mt-5 border border-rose-500/40 bg-rose-950/30 p-3 text-xs font-bold text-rose-300">
+            EVENT ENDED — The competition has concluded. Final scores are displayed below.
           </div>
         )}
 

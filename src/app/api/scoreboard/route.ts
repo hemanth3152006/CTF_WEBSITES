@@ -72,6 +72,11 @@ export async function GET() {
         isFrozen: config?.isFrozen || false,
         endTime: config?.endTime,
         startTime: config?.startTime,
+        isEnded: config
+          ? config.isPaused
+            ? (config.pausedRemainingSeconds ?? 0) <= 0
+            : config.endTime.getTime() <= Date.now()
+          : false,
       },
       scoreboard,
     });

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Shield, Flag, Trophy, Users, BookOpen, LogOut, Terminal, Eye, EyeOff } from "lucide-react";
+import { Shield, Flag, Trophy, Users, BookOpen, LogOut, Terminal, Eye, EyeOff, LifeBuoy } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import CountdownTimer from "./CountdownTimer";
 import AnnouncementStrip from "./AnnouncementStrip";
@@ -61,6 +61,7 @@ export default function Navbar() {
   const navItems: NavItem[] = isAdmin
     ? [
         { name: "Command Center", href: "/admin", icon: Shield, isAdminOnly: true },
+        { name: "User Management", href: "/admin/users", icon: Users, isAdminOnly: true },
         { name: "Hidden Challenges", href: "/admin/hidden-challenges", icon: EyeOff, isAdminOnly: true },
         { name: "Arena Preview", href: "/arena", icon: Eye },
         { name: "Scoreboard", href: "/scoreboard", icon: Trophy },
@@ -70,18 +71,19 @@ export default function Navbar() {
         { name: "Arena", href: "/arena", icon: Flag },
         { name: "Scoreboard", href: "/scoreboard", icon: Trophy },
         { name: "My Team", href: "/teams", icon: Users },
+        { name: "Support", href: "/support", icon: LifeBuoy },
         { name: "Rules & FAQ", href: "/rules", icon: BookOpen },
       ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-cyan-400/10 bg-[#080b14]/85 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 w-full overflow-x-clip border-b border-cyan-400/10 bg-[#080b14]/85 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+      <div className="mx-auto flex h-16 min-w-0 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand / Logo */}
-        <Link href={isAdmin ? "/admin" : "/"} className="flex items-center gap-2.5 group">
+        <Link href={isAdmin ? "/admin" : "/"} className="group flex shrink-0 items-center gap-2.5">
           <div
             className={`rounded-lg border p-2 transition shadow-lg ${
               isAdmin
-                ? "bg-rose-500/10 border-rose-500/30 text-rose-400 group-hover:border-rose-400 shadow-[0_0_16px_rgba(244,63,94,0.22)]"
+                ? "bg-amber-300/10 border-amber-200/25 text-amber-100 group-hover:border-amber-100 shadow-[0_0_16px_rgba(251,191,36,0.16)]"
                 : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 group-hover:border-emerald-400 shadow-[0_0_16px_rgba(57,255,20,0.18)]"
             }`}
           >
@@ -89,11 +91,11 @@ export default function Navbar() {
           </div>
           <div>
             <span className="font-mono text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
-              CYFOX<span className={isAdmin ? "text-rose-400" : "text-emerald-400"}>2.0</span>
+              CTFBY<span className={isAdmin ? "text-amber-100" : "text-emerald-400"}>HEMZZZ</span>
               <span
                 className={`text-[10px] font-mono px-1.5 py-0.5 rounded border uppercase ${
                   isAdmin
-                    ? "bg-rose-950/80 text-rose-300 border-rose-800/50 font-bold"
+                    ? "bg-amber-300/[0.07] text-amber-100 border-amber-200/20 font-bold"
                     : "bg-slate-800 text-slate-300 border-slate-700"
                 }`}
               >
@@ -104,12 +106,12 @@ export default function Navbar() {
         </Link>
 
         {/* Center: Countdown Timer */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden shrink-0 items-center 2xl:flex">
           <CountdownTimer />
         </div>
 
         {/* Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 overflow-x-auto lg:flex">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -119,13 +121,13 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-mono font-medium transition ${
+                className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-mono font-medium transition ${
                   isActive
                     ? isSpecialAdmin
-                      ? "bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-[0_0_12px_rgba(244,63,94,0.22)] font-bold"
+                      ? "bg-amber-200/[0.1] text-amber-100 border border-amber-200/25 shadow-[0_0_12px_rgba(251,191,36,0.14)] font-bold"
                         : "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-[0_0_12px_rgba(57,255,20,0.16)] font-bold"
                     : isSpecialAdmin
-                    ? "text-rose-400 hover:bg-rose-950/30 border border-rose-900/40 font-semibold"
+                    ? "text-amber-100/75 hover:bg-amber-200/[0.06] border border-amber-200/10 font-semibold"
                     : "text-slate-300 hover:text-white hover:bg-slate-900 border border-transparent"
                 }`}
               >
@@ -137,7 +139,7 @@ export default function Navbar() {
         </nav>
 
         {/* Auth status & User badge */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           {loading ? (
             <div className="w-20 h-8 bg-slate-800/50 animate-pulse rounded" />
           ) : user ? (
@@ -146,11 +148,11 @@ export default function Navbar() {
               {isAdmin ? (
                 <Link
                   href="/admin"
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs font-mono font-bold shadow-[0_0_10px_rgba(244,63,94,0.15)]"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-200/[0.06] border border-amber-200/20 text-amber-100 text-xs font-mono font-bold"
                 >
-                  <Shield className="w-3.5 h-3.5 text-rose-400" />
+                  <Shield className="w-3.5 h-3.5 text-amber-200" />
                   <span>ORGANIZER</span>
-                  <span className="text-[10px] text-rose-400/80 font-normal">(@{user.username})</span>
+                  <span className="text-[10px] text-amber-100/60 font-normal">(@{user.username})</span>
                 </Link>
               ) : (
                 /* If Participant: show Team Badge */

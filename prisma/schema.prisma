@@ -12,6 +12,12 @@ enum Role {
   USER
 }
 
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
 model User {
   id           String        @id @default(cuid())
   username     String        @unique
@@ -23,6 +29,7 @@ model User {
   submissions  Submission[]
   solves       Solve[]
   unlockedHints UnlockedHint[]
+  supportTickets SupportTicket[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
@@ -41,6 +48,7 @@ model Team {
   submissions        Submission[]
   solves             Solve[]
   unlockedHints      UnlockedHint[]
+  supportTickets      SupportTicket[]
   createdAt          DateTime       @default(now())
   updatedAt          DateTime       @updatedAt
 
@@ -158,4 +166,22 @@ model Announcement {
   content   String
   isPinned  Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model SupportTicket {
+  id           String              @id @default(cuid())
+  teamId       String
+  team         Team                @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  createdById  String
+  createdBy    User                @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  subject      String
+  message      String
+  status       SupportTicketStatus @default(OPEN)
+  adminReply   String?
+  resolvedAt   DateTime?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([teamId, createdAt])
+  @@index([status, createdAt])
 }

@@ -19,6 +19,8 @@ import {
   Upload,
   Pin,
   Clock,
+  LifeBuoy,
+  Users,
 } from "lucide-react";
 
 interface AdminUser {
@@ -87,8 +89,19 @@ interface AdminAnnouncement {
   createdAt: string;
 }
 
+interface AdminSupportTicket {
+  id: string;
+  subject: string;
+  message: string;
+  status: "OPEN" | "IN_PROGRESS" | "RESOLVED";
+  adminReply: string | null;
+  createdAt: string;
+  team: { name: string };
+  createdBy: { username: string };
+}
+
 export default function AdminPage() {
-  const [activeTab, setActiveTab] = useState<"challenges" | "feed" | "teams" | "announcements">("challenges");
+  const [activeTab, setActiveTab] = useState<"overview" | "challenges" | "feed" | "teams" | "support" | "announcements">("overview");
   const [currentUser, setCurrentUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -111,6 +124,7 @@ export default function AdminPage() {
   const [submissions, setSubmissions] = useState<AdminSubmission[]>([]);
   const [teams, setTeams] = useState<AdminTeam[]>([]);
   const [announcements, setAnnouncements] = useState<AdminAnnouncement[]>([]);
+  const [supportTickets, setSupportTickets] = useState<AdminSupportTicket[]>([]);
 
   // Announcements state
   const [announceTitle, setAnnounceTitle] = useState("");
@@ -156,10 +170,38 @@ export default function AdminPage() {
         const announcementsData = await announcementsRes.json();
         setAnnouncements(announcementsData.announcements || []);
       }
+
+      const supportRes = await fetch("/api/admin/support");
+      if (supportRes.ok) {
+        const supportData = await supportRes.json();
+        setSupportTickets(supportData.tickets || []);
+      }
     } catch (e) {
       console.error(e);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSupportTicketUpdate = async (ticket: AdminSupportTicket, status: AdminSupportTicket["status"]) => {
+    const adminReply = window.prompt("Organizer reply (optional):", ticket.adminReply || "");
+    if (adminReply === null) return;
+
+    try {
+      const res = await fetch("/api/admin/support", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: ticket.id, status, adminReply }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage({ type: "error", text: data.error || "Failed to update support ticket." });
+        return;
+      }
+      setSupportTickets((current) => current.map((item) => item.id === ticket.id ? data.ticket : item));
+      setMessage({ type: "success", text: "Support ticket updated." });
+    } catch {
+      setMessage({ type: "error", text: "Network error while updating support ticket." });
     }
   };
 
@@ -493,6 +535,19 @@ export default function AdminPage() {
     }
   };
 
+  const correctSubmissionCount = submissions.filter((submission) => submission.isCorrect).length;
+  const recentSubmissions = [...submissions]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 5);
+  const challengeCategoryCounts = challenges.reduce<Record<string, number>>((counts, challenge) => {
+    counts[challenge.category] = (counts[challenge.category] || 0) + 1;
+    return counts;
+  }, {});
+  const challengeCategoryStats = Object.entries(challengeCategoryCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+  const maxCategoryCount = challengeCategoryStats[0]?.[1] || 1;
+
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center font-mono">
@@ -517,29 +572,34 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-mono">
-      <Navbar />
+    <div className="min-h-screen overflow-x-hidden bg-[#c8c9ca] px-4 py-5 text-slate-100 sm:px-8 sm:py-8 lg:p-10">
+      <div className="mx-auto w-full max-w-[1180px] overflow-hidden rounded-[26px] border border-white/10 bg-[#0b0c0d] shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
+        <Navbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="w-full px-5 py-7 font-sans sm:px-8 lg:px-9">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
+        <div className="flex flex-col gap-5 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Shield className="w-5 h-5 text-emerald-400" />
-              <h1 className="text-2xl font-bold text-white tracking-wide">
-                CTF COMMAND CENTER
-              </h1>
+            <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-amber-200/75">
+              <Shield className="h-3.5 w-3.5" />
+              YOUR EVENT AT A GLANCE
             </div>
-            <p className="text-xs text-slate-400">
-              Administer challenges, inspect live flag submissions, monitor anti-cheat, and moderate teams.
+            <h1 className="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">
+              Stay on top of the CTF
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+              Your command center for challenges, teams, submissions, and event operations.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
-            <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
-              ADMINISTRATOR: @{currentUser.username}
-            </span>
-          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab("challenges")}
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-amber-200 px-4 text-xs font-bold text-[#17150d] transition hover:-translate-y-0.5 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-200/30 sm:self-auto"
+          >
+            <PlusCircle className="h-4 w-4" />
+            Create Challenge
+          </button>
         </div>
 
         {/* Global Feedback Alert */}
@@ -560,18 +620,21 @@ export default function AdminPage() {
           </div>
         )}
 
-        <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-4 p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <RotateCcw className="w-4 h-4 text-cyan-400" />
-              <h2 className="text-sm font-bold text-white">Event Timer Control</h2>
+        <section className="mt-5 grid grid-cols-1 gap-5 rounded-2xl border border-white/[0.08] bg-[#151617] p-4 sm:p-5 lg:grid-cols-[minmax(210px,0.7fr)_minmax(0,1.7fr)] lg:items-center">
+          <div className="flex items-start gap-3">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-amber-200/15 bg-amber-200/[0.08] text-amber-100">
+              <Clock className="h-4 w-4" />
             </div>
-            <p className="text-[11px] text-slate-400">
-              Set the duration, confirm Start Event, and the countdown will begin for everyone.
-            </p>
+            <div>
+              <p className="text-[9px] font-semibold tracking-[0.18em] text-slate-500">EVENT CONTROL</p>
+              <h2 className="mt-1 text-sm font-semibold text-white">{
+                !eventStarted ? "Ready when you are" : timerPaused ? "Event is paused" : "Event is live"
+              }</h2>
+              <p className="mt-1 text-[11px] leading-5 text-slate-400">Manage the competition timer and event state.</p>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <label htmlFor="timer-duration" className="text-slate-400">Reset hours</label>
+          <div className="flex flex-wrap items-center gap-2 text-xs lg:justify-end">
+            <label htmlFor="timer-duration" className="text-slate-400">Duration (hours)</label>
             <input
               id="timer-duration"
               type="number"
@@ -579,13 +642,13 @@ export default function AdminPage() {
               max={168}
               value={timerDuration}
               onChange={(e) => setTimerDuration(e.target.value)}
-              className="w-16 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500"
+              className="w-16 rounded-lg border border-white/10 bg-black/30 px-2 py-1.5 text-white focus:outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
             />
             <button
               type="button"
               disabled={timerBusy}
               onClick={() => handleTimerAction("start-event")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 font-bold transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200/20 bg-amber-200/[0.08] px-3 py-1.5 font-semibold text-amber-100 transition hover:bg-amber-200/[0.14] disabled:opacity-50"
             >
               <Play className="w-3.5 h-3.5" />
               {eventStarted ? "Restart Event" : "Start Event"}
@@ -596,8 +659,8 @@ export default function AdminPage() {
               onClick={() => handleTimerAction(timerPaused ? "start" : "pause")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-bold transition disabled:opacity-50 ${
                 timerPaused
-                  ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25"
-                  : "bg-amber-500/15 text-amber-300 border-amber-500/40 hover:bg-amber-500/25"
+                  ? "bg-amber-200/[0.08] text-amber-100 border-amber-200/20 hover:bg-amber-200/[0.14]"
+                  : "bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.08]"
               }`}
             >
               {timerPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
@@ -607,7 +670,7 @@ export default function AdminPage() {
               type="button"
               disabled={timerBusy}
               onClick={() => handleTimerAction("reset")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/25 font-bold transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-semibold text-slate-300 transition hover:bg-white/[0.08] disabled:opacity-50"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset Timer
@@ -616,7 +679,7 @@ export default function AdminPage() {
               type="button"
               disabled={timerBusy}
               onClick={() => handleTimerAction("master-reset")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/50 hover:bg-rose-500/25 font-bold transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300/20 bg-rose-300/[0.06] px-3 py-1.5 font-semibold text-rose-200 transition hover:bg-rose-300/[0.12] disabled:opacity-50"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Master Reset
@@ -625,49 +688,199 @@ export default function AdminPage() {
         </section>
 
         {/* Tabs */}
-        <div className="mt-6 flex gap-2 border-b border-slate-800 pb-2 overflow-x-auto">
+        <nav aria-label="Organizer dashboard sections" className="mt-6 flex gap-6 overflow-x-auto border-b border-white/10">
           <button
+            aria-pressed={activeTab === "overview"}
+            onClick={() => setActiveTab("overview")}
+            className={`shrink-0 border-b-2 px-1 py-3 text-xs font-medium transition ${
+              activeTab === "overview"
+                ? "border-amber-200 text-white"
+                : "border-transparent text-slate-500 hover:text-slate-200"
+            }`}
+          >
+            Overview
+          </button>
+          <button
+            aria-pressed={activeTab === "challenges"}
             onClick={() => setActiveTab("challenges")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition ${
+            className={`shrink-0 border-b-2 px-1 py-3 text-xs font-medium transition ${
               activeTab === "challenges"
-                ? "bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-                : "bg-slate-900 text-slate-400 hover:text-white"
+                ? "border-amber-200 text-white"
+                : "border-transparent text-slate-500 hover:text-slate-200"
             }`}
           >
             Challenges ({challenges.length})
           </button>
           <button
+            aria-pressed={activeTab === "feed"}
             onClick={() => setActiveTab("feed")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+            className={`flex shrink-0 items-center gap-1.5 border-b-2 px-1 py-3 text-xs font-medium transition ${
               activeTab === "feed"
-                ? "bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-                : "bg-slate-900 text-slate-400 hover:text-white"
+                ? "border-amber-200 text-white"
+                : "border-transparent text-slate-500 hover:text-slate-200"
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-rose-400 animate-ping" />
-            Live Submissions & Anti-Cheat ({submissions.length})
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-200" />
+            Submissions ({submissions.length})
           </button>
           <button
+            aria-pressed={activeTab === "teams"}
             onClick={() => setActiveTab("teams")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition ${
+            className={`shrink-0 border-b-2 px-1 py-3 text-xs font-medium transition ${
               activeTab === "teams"
-                ? "bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-                : "bg-slate-900 text-slate-400 hover:text-white"
+                ? "border-amber-200 text-white"
+                : "border-transparent text-slate-500 hover:text-slate-200"
             }`}
           >
-            Team Moderation ({teams.length})
+            Teams ({teams.length})
           </button>
           <button
+            aria-pressed={activeTab === "announcements"}
             onClick={() => setActiveTab("announcements")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition ${
+            className={`shrink-0 border-b-2 px-1 py-3 text-xs font-medium transition ${
               activeTab === "announcements"
-                ? "bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-                : "bg-slate-900 text-slate-400 hover:text-white"
+                ? "border-amber-200 text-white"
+                : "border-transparent text-slate-500 hover:text-slate-200"
             }`}
           >
-            Broadcast Alerts
+            Announcements
           </button>
-        </div>
+          <button
+            aria-pressed={activeTab === "support"}
+            onClick={() => setActiveTab("support")}
+            className={`flex shrink-0 items-center border-b-2 px-1 py-3 text-xs font-medium transition ${
+              activeTab === "support"
+                ? "border-amber-200 text-white"
+                : "border-transparent text-slate-500 hover:text-slate-200"
+            }`}
+          >
+            <LifeBuoy aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
+            Support ({supportTickets.filter((ticket) => ticket.status !== "RESOLVED").length})
+          </button>
+        </nav>
+
+        {activeTab === "overview" && (
+          <section aria-label="Competition overview" className="mt-5 space-y-5">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                {
+                  label: "Challenges",
+                  value: challenges.length,
+                  note: `${challenges.filter((challenge) => challenge.isVisible && !challenge.isPaused).length} active`,
+                  icon: Shield,
+                },
+                {
+                  label: "Teams",
+                  value: teams.length,
+                  note: "registered competitors",
+                  icon: Users,
+                },
+                {
+                  label: "Submissions",
+                  value: submissions.length,
+                  note: "flag attempts received",
+                  icon: Radio,
+                },
+                {
+                  label: "Correct flags",
+                  value: correctSubmissionCount,
+                  note: "accepted submissions",
+                  icon: CheckCircle2,
+                },
+              ].map((stat) => {
+                const Icon = stat.icon;
+                return (
+                  <article key={stat.label} className="rounded-2xl border border-white/[0.08] bg-[#151617] p-4 transition hover:border-white/[0.15]">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="text-xs text-slate-400">{stat.label}</p>
+                        <p className="mt-3 text-3xl font-semibold tracking-tight text-white tabular-nums">{stat.value}</p>
+                        <p className="mt-1 text-[10px] text-slate-500">{stat.note}</p>
+                      </div>
+                      <span className="grid h-9 w-9 place-items-center rounded-xl border border-amber-100/10 bg-amber-100/[0.06] text-amber-100/80">
+                        <Icon aria-hidden="true" className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.8fr)]">
+              <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#151617]">
+                <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">Recent submissions</h2>
+                    <p className="mt-1 text-[10px] text-slate-500">Latest activity from teams in the arena</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("feed")}
+                    className="shrink-0 rounded-lg px-2.5 py-1.5 text-[10px] font-medium text-amber-100/80 transition hover:bg-white/[0.06] hover:text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/50"
+                  >
+                    View all
+                  </button>
+                </div>
+                {recentSubmissions.length === 0 ? (
+                  <p className="px-5 py-10 text-center text-xs text-slate-500">No submissions yet. Activity will appear here as teams compete.</p>
+                ) : (
+                  <ul className="divide-y divide-white/[0.06]">
+                    {recentSubmissions.map((submission) => (
+                      <li key={submission.id} className="flex items-center gap-3 px-5 py-3.5">
+                        <span className={`h-2 w-2 shrink-0 rounded-full ${submission.isCorrect ? "bg-emerald-300" : "bg-slate-500"}`} />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs text-slate-200">
+                            <span className="font-semibold text-white">{submission.team.name}</span>
+                            <span className="text-slate-500"> · @{submission.user.username}</span>
+                          </p>
+                          <p className="mt-1 truncate text-[10px] text-slate-500">{submission.challenge.title}</p>
+                        </div>
+                        <span className={`shrink-0 rounded-full border px-2 py-1 text-[9px] font-medium ${
+                          submission.isCorrect
+                            ? "border-emerald-200/15 bg-emerald-200/[0.06] text-emerald-200"
+                            : "border-white/10 bg-white/[0.03] text-slate-400"
+                        }`}>
+                          {submission.isCorrect ? "Accepted" : "Incorrect"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section className="rounded-2xl border border-white/[0.08] bg-[#151617] p-5">
+                <div className="mb-5">
+                  <h2 className="text-sm font-semibold text-white">Challenge mix</h2>
+                  <p className="mt-1 text-[10px] text-slate-500">Challenges by category</p>
+                </div>
+                {challengeCategoryStats.length === 0 ? (
+                  <p className="py-5 text-center text-xs text-slate-500">Create a challenge to see category stats.</p>
+                ) : (
+                  <div className="space-y-4">
+                    {challengeCategoryStats.map(([category, count]) => (
+                      <div key={category}>
+                        <div className="mb-2 flex items-center justify-between gap-3 text-[10px]">
+                          <span className="truncate text-slate-300">{category}</span>
+                          <span className="shrink-0 tabular-nums text-slate-500">{count}</span>
+                        </div>
+                        <div
+                          role="img"
+                          aria-label={`${category}: ${count} challenges`}
+                          className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]"
+                        >
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-amber-200/80 to-amber-100/30"
+                            style={{ width: `${(count / maxCategoryCount) * 100}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </div>
+          </section>
+        )}
 
         {/* Tab 1: Challenges Management */}
         {activeTab === "challenges" && (
@@ -1132,7 +1345,45 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* Tab 4: Broadcast Announcements */}
+        {activeTab === "support" && (
+          <div className="mt-6 bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-xl text-xs">
+            <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
+              <div className="font-bold text-white flex items-center gap-2">
+                <LifeBuoy className="w-4 h-4 text-cyan-400" />
+                <span>Team Support Queue</span>
+              </div>
+              <span className="text-slate-500">{supportTickets.length} total · {supportTickets.filter((ticket) => ticket.status !== "RESOLVED").length} open</span>
+            </div>
+            <div className="divide-y divide-slate-800/60">
+              {supportTickets.length === 0 ? (
+                <p className="py-10 text-center text-slate-500">No support tickets have been raised.</p>
+              ) : supportTickets.map((ticket) => (
+                <article key={ticket.id} className="p-4 hover:bg-slate-800/30">
+                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-bold text-white">{ticket.subject}</h3>
+                        <span className={`px-2 py-0.5 rounded border text-[10px] font-bold ${ticket.status === "RESOLVED" ? "text-emerald-300 border-emerald-500/40" : ticket.status === "IN_PROGRESS" ? "text-amber-300 border-amber-500/40" : "text-cyan-300 border-cyan-500/40"}`}>
+                          {ticket.status.replace("_", " ")}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[10px] font-mono text-slate-500">{ticket.team.name} · @{ticket.createdBy.username} · {new Date(ticket.createdAt).toLocaleString()}</p>
+                      <p className="mt-3 text-slate-300 whitespace-pre-wrap">{ticket.message}</p>
+                      {ticket.adminReply && <p className="mt-2 text-emerald-300"><span className="font-bold">Previous reply:</span> {ticket.adminReply}</p>}
+                    </div>
+                    <div className="flex shrink-0 flex-wrap gap-2">
+                      {ticket.status !== "IN_PROGRESS" && <button onClick={() => handleSupportTicketUpdate(ticket, "IN_PROGRESS")} className="rounded border border-amber-500/40 px-2 py-1 text-[10px] text-amber-300 hover:bg-amber-500/10">Mark in progress</button>}
+                      {ticket.status !== "RESOLVED" && <button onClick={() => handleSupportTicketUpdate(ticket, "RESOLVED")} className="rounded border border-emerald-500/40 px-2 py-1 text-[10px] text-emerald-300 hover:bg-emerald-500/10">Resolve</button>}
+                      {ticket.status === "RESOLVED" && <button onClick={() => handleSupportTicketUpdate(ticket, "OPEN")} className="rounded border border-cyan-500/40 px-2 py-1 text-[10px] text-cyan-300 hover:bg-cyan-500/10">Reopen</button>}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 5: Broadcast Announcements */}
         {activeTab === "announcements" && (
           <div className="mt-6 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-6 items-start">
             <div className="p-6 rounded-xl bg-slate-900/70 border border-slate-800 text-xs">
@@ -1241,6 +1492,7 @@ export default function AdminPage() {
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }

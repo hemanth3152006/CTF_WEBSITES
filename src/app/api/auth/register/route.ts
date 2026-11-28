@@ -23,9 +23,15 @@ export async function POST(req: NextRequest) {
 
     const eventConfig = await prisma.eventConfig.findUnique({
       where: { id: "global" },
-      select: { eventStarted: true },
+      select: { eventStarted: true, endTime: true },
     });
 
+    if (eventConfig && eventConfig.endTime.getTime() <= Date.now()) {
+      return NextResponse.json(
+        { error: "Registration is closed because the event has ended." },
+        { status: 403 }
+      );
+    }
     if (!eventConfig?.eventStarted) {
       return NextResponse.json(
         { error: "Registration is locked until the administrator starts the event." },

@@ -37,6 +37,7 @@ interface ScoreboardResponse {
 export default function Home() {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [eventEnded, setEventEnded] = useState(false);
   const [stats, setStats] = useState({
     challenges: 11,
     teams: 0,
@@ -77,6 +78,16 @@ export default function Home() {
         }
       })
       .catch(() => {});
+
+    const syncEventStatus = () => {
+      fetch("/api/event/timer")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => setEventEnded(Boolean(data?.isEnded)))
+        .catch(() => {});
+    };
+    syncEventStatus();
+    const eventStatusInterval = setInterval(syncEventStatus, 10000);
+    return () => clearInterval(eventStatusInterval);
   }, []);
 
   return (
@@ -91,9 +102,13 @@ export default function Home() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             {/* Live Indicator */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-semibold mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>COLLEGE 24-HOUR CTF IS LIVE</span>
+            <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold mb-6 ${
+              eventEnded
+                ? "bg-rose-500/10 border border-rose-500/30 text-rose-400"
+                : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"
+            }`}>
+              <span className={`w-2 h-2 rounded-full ${eventEnded ? "bg-rose-400" : "bg-emerald-400 animate-ping"}`} />
+              <span>{eventEnded ? "COLLEGE 24-HOUR CTF HAS ENDED" : "COLLEGE 24-HOUR CTF IS LIVE"}</span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6">

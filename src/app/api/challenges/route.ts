@@ -16,8 +16,14 @@ export async function GET() {
 
     const eventConfig = await prisma.eventConfig.findUnique({
       where: { id: "global" },
-      select: { isPaused: true },
+      select: { isPaused: true, endTime: true, pausedRemainingSeconds: true },
     });
+
+    const eventEnded = eventConfig
+      ? eventConfig.isPaused
+        ? (eventConfig.pausedRemainingSeconds ?? 0) <= 0
+        : eventConfig.endTime.getTime() <= Date.now()
+      : false;
 
     if (eventConfig?.isPaused && !isAdmin) {
       return NextResponse.json({
@@ -25,6 +31,7 @@ export async function GET() {
         challenges: [],
         userTeamId: teamId || null,
         eventPaused: true,
+        eventEnded,
       });
     }
 
@@ -80,6 +87,7 @@ export async function GET() {
         fileSize: ch.fileSize,
         solveCount: ch.solves.length,
         isVisible: ch.isVisible,
+        eventEnded,
         isPaused: ch.isPaused && (!ch.pausedUntil || ch.pausedUntil.getTime() > Date.now()),
         pausedUntil: ch.pausedUntil,
         isSolved,
@@ -96,6 +104,7 @@ export async function GET() {
       success: true,
       challenges: sanitizedChallenges,
       userTeamId: teamId || null,
+      eventEnded,
     });
   } catch (error) {
     console.error("Fetch challenges error:", error);

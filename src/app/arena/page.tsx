@@ -66,6 +66,7 @@ export default function ArenaPage() {
   const [loading, setLoading] = useState(true);
   const [selectedChallenge, setSelectedChallenge] = useState<ChallengeData | null>(null);
   const [eventPaused, setEventPaused] = useState(false);
+  const [eventEnded, setEventEnded] = useState(false);
   const wasEventPaused = useRef(false);
 
   // Filters
@@ -89,6 +90,13 @@ export default function ArenaPage() {
         if (data?.eventPaused) {
           setEventPaused(true);
           setSelectedChallenge(null);
+        }
+        if (data?.eventEnded) {
+          setEventEnded(true);
+          setEventPaused(false);
+          setSelectedChallenge(null);
+        } else if (data?.eventPaused) {
+          setEventEnded(false);
         }
       })
       .catch((err) => console.error(err))
@@ -114,9 +122,11 @@ export default function ArenaPage() {
       fetch("/api/event/timer")
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-          const paused = Boolean(data?.isPaused);
+          const paused = Boolean(data?.isPaused) && !Boolean(data?.isEnded);
+          const ended = Boolean(data?.isEnded);
           setEventPaused(paused);
-          if (paused) {
+          setEventEnded(ended);
+          if (paused || ended) {
             wasEventPaused.current = true;
             setChallenges([]);
             setSelectedChallenge(null);
@@ -304,6 +314,16 @@ export default function ArenaPage() {
                   className="h-44 rounded-xl bg-slate-900/50 border border-slate-800/80 animate-pulse"
                 />
               ))}
+            </div>
+          ) : eventEnded ? (
+            <div className="text-center py-20 bg-rose-950/20 border border-rose-500/40 rounded-xl">
+              <Lock className="w-8 h-8 text-rose-400 mx-auto mb-2" />
+              <div className="font-mono text-sm font-bold text-rose-300">
+                EVENT ENDED
+              </div>
+              <p className="mt-2 font-mono text-xs text-rose-300/80">
+                The competition has concluded. Challenges and flag submissions are closed.
+              </p>
             </div>
           ) : eventPaused ? (
             <div className="text-center py-20 bg-amber-950/20 border border-amber-500/30 rounded-xl">

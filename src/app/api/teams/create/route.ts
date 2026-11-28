@@ -9,6 +9,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized. Please log in." }, { status: 401 });
     }
 
+    const eventConfig = await prisma.eventConfig.findUnique({
+      where: { id: "global" },
+      select: { endTime: true },
+    });
+    if (eventConfig && eventConfig.endTime.getTime() <= Date.now()) {
+      return NextResponse.json(
+        { error: "The event has ended. New teams cannot be created." },
+        { status: 403 }
+      );
+    }
+
     if (user.teamId) {
       return NextResponse.json({ error: "You are already a member of a team." }, { status: 400 });
     }

@@ -26,6 +26,7 @@ export interface ChallengeData {
   fileName?: string | null;
   fileSize?: string | null;
   isPaused?: boolean;
+  eventEnded?: boolean;
   pausedUntil?: string | null;
   solveCount: number;
   isSolved: boolean;
@@ -63,7 +64,7 @@ export default function ChallengeModal({
 
   const handleSubmitFlag = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!flag.trim()) return;
+    if (!flag.trim() || challenge.eventEnded) return;
 
     setSubmitting(true);
     setStatusMessage(null);
@@ -121,6 +122,11 @@ export default function ChallengeModal({
   };
 
   const handleUnlockHint = async (hintId: string, cost: number) => {
+    if (challenge.eventEnded) {
+      setStatusMessage({ type: "error", text: "The competition has ended. Hint unlocks are closed." });
+      return;
+    }
+
     if (
       !confirm(
         `Unlocking this hint will deduct ${cost} points from your team's total score. Are you sure?`
@@ -280,7 +286,7 @@ export default function ChallengeModal({
                           </span>
                           <button
                             onClick={() => handleUnlockHint(hint.id, hint.cost)}
-                            disabled={unlockingHintId === hint.id}
+                            disabled={unlockingHintId === hint.id || challenge.eventEnded}
                             className="px-2.5 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 transition"
                           >
                             {unlockingHintId === hint.id ? "Unlocking..." : `Unlock (-${hint.cost} pts)`}
@@ -325,16 +331,16 @@ export default function ChallengeModal({
                 value={flag}
                 onChange={(e) => setFlag(e.target.value)}
                 placeholder={challenge.flagFormat ? challenge.flagFormat.replace("...", "flag_goes_here") : "CYFOX{flag_goes_here}"}
-                disabled={submitting || challenge.isSolved}
+                disabled={submitting || challenge.isSolved || challenge.eventEnded}
                 className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none text-white font-mono text-sm placeholder:text-slate-600 disabled:opacity-50"
               />
             </div>
             <button
               type="submit"
-              disabled={submitting || challenge.isSolved || !flag.trim()}
+              disabled={submitting || challenge.isSolved || challenge.eventEnded || !flag.trim()}
               className="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-mono text-sm font-semibold transition shadow-[0_0_12px_rgba(16,185,129,0.2)]"
             >
-              {submitting ? "Checking..." : challenge.isSolved ? "Solved" : "Submit Flag"}
+              {challenge.eventEnded ? "Event Ended" : submitting ? "Checking..." : challenge.isSolved ? "Solved" : "Submit Flag"}
             </button>
           </div>
           <div className="mt-2 text-[11px] font-mono text-slate-500 flex items-center justify-between">
