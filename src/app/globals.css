@@ -6,15 +6,62 @@
   --surface: #0d1320;
   --surface-raised: #111a2a;
   --border: #1c2a3d;
-  --accent: #39ff14;
-  --accent-cyan: #00e5ff;
+  --accent: #fbbf24;
+  --accent-cyan: #7c8da3;
+}
+
+.admin-dashboard {
+  --color-slate-100: #f5f5f5;
+  --color-slate-200: #e5e5e5;
+  --color-slate-300: #d4d4d4;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #737373;
+  --color-slate-600: #525252;
+  --color-slate-700: #404040;
+  --color-slate-800: #292929;
+  --color-slate-900: #171717;
+  --color-slate-950: #0b0b0b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-emerald-50: var(--color-amber-50);
+  --color-emerald-100: var(--color-amber-100);
+  --color-emerald-200: var(--color-amber-200);
+  --color-emerald-300: var(--color-amber-300);
+  --color-emerald-400: var(--color-amber-400);
+  --color-emerald-500: var(--color-amber-500);
+  --color-emerald-600: var(--color-amber-600);
+  --color-emerald-700: var(--color-amber-700);
+  --color-emerald-800: var(--color-amber-800);
+  --color-emerald-900: var(--color-amber-900);
+  --color-emerald-950: var(--color-amber-950);
+  --color-cyan-50: var(--color-slate-50);
+  --color-cyan-100: var(--color-slate-100);
+  --color-cyan-200: var(--color-slate-200);
+  --color-cyan-300: var(--color-slate-300);
+  --color-cyan-400: var(--color-slate-400);
+  --color-cyan-500: var(--color-slate-500);
+  --color-cyan-600: var(--color-slate-600);
+  --color-cyan-700: var(--color-slate-700);
+  --color-cyan-800: var(--color-slate-800);
+  --color-cyan-900: var(--color-slate-900);
+  --color-cyan-950: var(--color-slate-950);
+  --color-teal-50: var(--color-slate-50);
+  --color-teal-100: var(--color-slate-100);
+  --color-teal-200: var(--color-slate-200);
+  --color-teal-300: var(--color-slate-300);
+  --color-teal-400: var(--color-slate-400);
+  --color-teal-500: var(--color-slate-500);
+  --color-teal-600: var(--color-slate-600);
+  --color-teal-700: var(--color-slate-700);
+  --color-teal-800: var(--color-slate-800);
+  --color-teal-900: var(--color-slate-900);
+  --color-teal-950: var(--color-slate-950);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-space-grotesk);
 }
 
 * {
@@ -29,12 +76,19 @@ html {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 15% -10%, rgba(0, 229, 255, 0.08), transparent 30rem),
-    radial-gradient(circle at 85% 0%, rgba(57, 255, 20, 0.055), transparent 28rem),
+    radial-gradient(circle at 15% -10%, rgba(251, 191, 36, 0.045), transparent 30rem),
+    radial-gradient(circle at 85% 0%, rgba(124, 141, 163, 0.035), transparent 28rem),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-space-grotesk), var(--font-geist-sans), sans-serif;
 }
 
 body::before {
@@ -52,8 +106,8 @@ body::before {
 }
 
 ::selection {
-  color: #d8ffd0;
-  background: rgba(57, 255, 20, 0.28);
+  color: #fff3c4;
+  background: rgba(251, 191, 36, 0.28);
 }
 
 .login-card {
@@ -94,7 +148,7 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #39a92d;
+  background: #b7791f;
 }
 
 button,

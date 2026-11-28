@@ -20,7 +20,7 @@ export default function RulesPage() {
     {
       title: "3. Flag Submission & Rate Limiting",
       icon: ShieldAlert,
-      color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/30",
+      color: "text-amber-300 bg-amber-500/10 border-amber-500/30",
       description:
         "Flags strictly adhere to the format `CTF{...}` unless otherwise stated. Automated dictionary attacks and brute-forcing are rate-limited to 5 submissions per 30 seconds per challenge.",
     },
@@ -41,7 +41,7 @@ export default function RulesPage() {
     {
       title: "6. Tie-Breaking Protocol",
       icon: Clock,
-      color: "text-purple-400 bg-purple-500/10 border-purple-500/30",
+      color: "text-slate-300 bg-slate-500/10 border-slate-500/30",
       description:
         "In the event of a tie in total points, the team that achieved their final score first (earliest last submission timestamp) will be ranked higher.",
     },

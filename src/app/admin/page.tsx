@@ -572,7 +572,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#c8c9ca] px-4 py-5 text-slate-100 sm:px-8 sm:py-8 lg:p-10">
+    <div className="admin-dashboard min-h-screen overflow-x-hidden bg-[#c8c9ca] px-4 py-5 text-slate-100 sm:px-8 sm:py-8 lg:p-10">
       <div className="mx-auto w-full max-w-[1180px] overflow-hidden rounded-[26px] border border-white/10 bg-[#0b0c0d] shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
         <Navbar />
 
@@ -888,7 +888,7 @@ export default function AdminPage() {
             {/* Create Challenge Form */}
             <div className="p-6 rounded-xl bg-slate-900/70 border border-slate-800">
               <h3 className="font-bold text-sm text-white mb-4 flex items-center gap-2">
-                <PlusCircle className="w-4 h-4 text-emerald-400" />
+                <PlusCircle className="w-4 h-4 text-amber-200" />
                 <span>Create New Challenge</span>
               </h3>
 
@@ -901,7 +901,7 @@ export default function AdminPage() {
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     placeholder="e.g. Kernel Memory Leak"
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                   />
                 </div>
 
@@ -911,7 +911,7 @@ export default function AdminPage() {
                     <select
                       value={newCategory}
                       onChange={(e) => setNewCategory(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     >
                       <option value="Web">Web</option>
                       <option value="Crypto">Crypto</option>
@@ -930,7 +930,7 @@ export default function AdminPage() {
                       max={10}
                       value={newLevel}
                       onChange={(e) => setNewLevel(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     />
                   </div>
                 </div>
@@ -941,7 +941,7 @@ export default function AdminPage() {
                     <select
                       value={newDifficulty}
                       onChange={(e) => setNewDifficulty(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     >
                       <option value="EASY">EASY</option>
                       <option value="MEDIUM">MEDIUM</option>
@@ -958,7 +958,7 @@ export default function AdminPage() {
                       required
                       value={newPoints}
                       onChange={(e) => setNewPoints(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     />
                   </div>
                 </div>
@@ -973,7 +973,7 @@ export default function AdminPage() {
                     value={newFlag}
                     onChange={(e) => setNewFlag(e.target.value)}
                     placeholder="CTF{secret_flag_value}"
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                   />
                 </div>
 
@@ -984,7 +984,7 @@ export default function AdminPage() {
                     value={newDescription}
                     onChange={(e) => setNewDescription(e.target.value)}
                     placeholder="Enter challenge briefing..."
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 resize-none"
+                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300 resize-none"
                   />
                 </div>
 
@@ -996,7 +996,7 @@ export default function AdminPage() {
                       value={newHint}
                       onChange={(e) => setNewHint(e.target.value)}
                       placeholder="Hint text..."
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     />
                   </div>
                   <div>
@@ -1005,7 +1005,7 @@ export default function AdminPage() {
                       type="number"
                       value={newHintCost}
                       onChange={(e) => setNewHintCost(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     />
                   </div>
                 </div>
@@ -1018,7 +1018,7 @@ export default function AdminPage() {
                       className={`flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition ${
                         fileUploading
                           ? "border-slate-700 bg-slate-900 text-slate-500 cursor-wait"
-                          : "border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"
+                          : "border-amber-200/25 bg-amber-200/[0.06] text-amber-100 hover:bg-amber-200/[0.12]"
                       }`}
                     >
                       <Upload className="w-3.5 h-3.5" />
@@ -1036,7 +1036,7 @@ export default function AdminPage() {
                       value={newFileUrl}
                       onChange={(e) => setNewFileUrl(e.target.value)}
                       placeholder="/challenges/task.zip"
-                      className="w-full mt-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full mt-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     />
                   </div>
                   <div>
@@ -1046,14 +1046,14 @@ export default function AdminPage() {
                       value={newFileName}
                       onChange={(e) => setNewFileName(e.target.value)}
                       placeholder="task.zip"
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition mt-2"
+                  className="w-full py-2 rounded-lg bg-amber-200 hover:bg-amber-100 text-[#17150d] font-bold transition mt-2"
                 >
                   Deploy Challenge
                 </button>
@@ -1077,10 +1077,10 @@ export default function AdminPage() {
                         <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                           {c.category}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-cyan-950/60 text-cyan-400 border border-cyan-800/40">
+                        <span className="px-1.5 py-0.5 rounded bg-amber-200/[0.08] text-amber-100 border border-amber-200/15">
                           L{c.level}
                         </span>
-                        <span className="text-emerald-400 font-bold">{c.points} pts</span>
+                        <span className="text-amber-100 font-bold">{c.points} pts</span>
                         <span className={`px-1.5 py-0.5 rounded border ${
                           c.isPaused
                             ? "bg-rose-500/10 text-rose-300 border-rose-500/30"
@@ -1258,7 +1258,7 @@ export default function AdminPage() {
                           ))}
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-bold text-emerald-400">{t.points}</td>
+                      <td className="py-3 px-4 font-bold text-amber-100">{t.points}</td>
                       <td className="py-3 px-4 text-slate-300">{t._count?.solves || 0}</td>
                       <td className="py-3 px-4 text-right space-x-2">
                         <button
@@ -1289,7 +1289,7 @@ export default function AdminPage() {
                     {t.members.length > 1 && (
                       <tr className="bg-slate-950/40">
                         <td colSpan={7} className="px-4 py-4">
-                          <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                          <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-amber-200">
                             Member activity and hint usage
                           </div>
                           <div className="grid gap-2 lg:grid-cols-2">
@@ -1349,7 +1349,7 @@ export default function AdminPage() {
           <div className="mt-6 bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-xl text-xs">
             <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
               <div className="font-bold text-white flex items-center gap-2">
-                <LifeBuoy className="w-4 h-4 text-cyan-400" />
+                <LifeBuoy className="w-4 h-4 text-amber-200" />
                 <span>Team Support Queue</span>
               </div>
               <span className="text-slate-500">{supportTickets.length} total · {supportTickets.filter((ticket) => ticket.status !== "RESOLVED").length} open</span>
@@ -1363,7 +1363,7 @@ export default function AdminPage() {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-bold text-white">{ticket.subject}</h3>
-                        <span className={`px-2 py-0.5 rounded border text-[10px] font-bold ${ticket.status === "RESOLVED" ? "text-emerald-300 border-emerald-500/40" : ticket.status === "IN_PROGRESS" ? "text-amber-300 border-amber-500/40" : "text-cyan-300 border-cyan-500/40"}`}>
+                        <span className={`px-2 py-0.5 rounded border text-[10px] font-bold ${ticket.status === "RESOLVED" ? "text-emerald-300 border-emerald-500/40" : ticket.status === "IN_PROGRESS" ? "text-amber-300 border-amber-500/40" : "text-amber-100 border-amber-200/25"}`}>
                           {ticket.status.replace("_", " ")}
                         </span>
                       </div>
@@ -1374,7 +1374,7 @@ export default function AdminPage() {
                     <div className="flex shrink-0 flex-wrap gap-2">
                       {ticket.status !== "IN_PROGRESS" && <button onClick={() => handleSupportTicketUpdate(ticket, "IN_PROGRESS")} className="rounded border border-amber-500/40 px-2 py-1 text-[10px] text-amber-300 hover:bg-amber-500/10">Mark in progress</button>}
                       {ticket.status !== "RESOLVED" && <button onClick={() => handleSupportTicketUpdate(ticket, "RESOLVED")} className="rounded border border-emerald-500/40 px-2 py-1 text-[10px] text-emerald-300 hover:bg-emerald-500/10">Resolve</button>}
-                      {ticket.status === "RESOLVED" && <button onClick={() => handleSupportTicketUpdate(ticket, "OPEN")} className="rounded border border-cyan-500/40 px-2 py-1 text-[10px] text-cyan-300 hover:bg-cyan-500/10">Reopen</button>}
+                      {ticket.status === "RESOLVED" && <button onClick={() => handleSupportTicketUpdate(ticket, "OPEN")} className="rounded border border-amber-200/25 px-2 py-1 text-[10px] text-amber-100 hover:bg-amber-200/[0.08]">Reopen</button>}
                     </div>
                   </div>
                 </article>
@@ -1388,7 +1388,7 @@ export default function AdminPage() {
           <div className="mt-6 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-6 items-start">
             <div className="p-6 rounded-xl bg-slate-900/70 border border-slate-800 text-xs">
               <h3 className="font-bold text-sm text-white mb-4 flex items-center gap-2">
-                <Radio className="w-4 h-4 text-emerald-400" />
+                <Radio className="w-4 h-4 text-amber-200" />
                 <span>Broadcast Live Announcement</span>
               </h3>
 
@@ -1401,7 +1401,7 @@ export default function AdminPage() {
                     value={announceTitle}
                     onChange={(e) => setAnnounceTitle(e.target.value)}
                     placeholder="e.g. Hint released for Crypto Level 3"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300"
                   />
                 </div>
 
@@ -1413,7 +1413,7 @@ export default function AdminPage() {
                     value={announceContent}
                     onChange={(e) => setAnnounceContent(e.target.value)}
                     placeholder="Provide full announcement details..."
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500 resize-none"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-300 resize-none"
                   />
                 </div>
 
@@ -1423,7 +1423,7 @@ export default function AdminPage() {
                     id="pinned"
                     checked={announcePinned}
                     onChange={(e) => setAnnouncePinned(e.target.checked)}
-                    className="rounded bg-slate-950 border-slate-700 text-emerald-500"
+                    className="rounded bg-slate-950 border-slate-700 text-amber-300"
                   />
                   <label htmlFor="pinned" className="text-slate-300 cursor-pointer">
                     Pin to top of participant dashboards
@@ -1432,7 +1432,7 @@ export default function AdminPage() {
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow-[0_0_12px_rgba(16,185,129,0.25)]"
+                  className="w-full py-2.5 rounded-lg bg-amber-200 hover:bg-amber-100 text-[#17150d] font-bold transition shadow-[0_0_12px_rgba(251,191,36,0.18)]"
                 >
                   Send Broadcast
                 </button>

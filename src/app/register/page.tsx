@@ -80,7 +80,7 @@ export default function RegisterPage() {
       <main className="flex-1 flex items-center justify-center p-4 py-12">
         <div className="w-full max-w-lg bg-slate-900/80 border border-slate-800 rounded-xl p-8 shadow-2xl backdrop-blur-sm">
           <div className="text-center mb-6">
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto mb-3 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto mb-3 text-emerald-400 shadow-[0_0_15px_rgba(251,191,36,0.14)]">
               <UserPlus className="w-6 h-6" />
             </div>
             <h1 className="text-2xl font-bold font-mono text-white">TEAM REGISTRATION</h1>
@@ -164,7 +164,7 @@ export default function RegisterPage() {
                   onClick={() => setTeamAction("join")}
                   className={`py-2 px-2 text-center rounded-lg border text-xs transition ${
                     teamAction === "join"
-                      ? "bg-cyan-500/20 border-cyan-500 text-cyan-300 font-bold"
+                      ? "bg-amber-500/10 border-amber-300 text-amber-200 font-bold"
                       : "bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200"
                   }`}
                 >
@@ -225,7 +225,7 @@ export default function RegisterPage() {
                     value={joinCode}
                     onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                     placeholder="e.g. KNIGHT-2026"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500 uppercase tracking-widest font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-300 uppercase tracking-widest font-mono"
                   />
                 </div>
               </div>
@@ -234,7 +234,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading || !username || !email || !password}
-              className="w-full py-2.5 mt-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold transition flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.25)]"
+              className="w-full py-2.5 mt-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold transition flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(251,191,36,0.16)]"
             >
               <span>{loading ? "Registering..." : "Complete Registration"}</span>
               <ArrowRight className="w-4 h-4" />

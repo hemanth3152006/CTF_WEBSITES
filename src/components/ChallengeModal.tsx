@@ -106,7 +106,7 @@ export default function ChallengeModal({
           particleCount: 100,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#10b981", "#34d399", "#065f46"],
+          colors: ["#fbbf24", "#fcd34d", "#b45309"],
         });
       }
 
@@ -188,7 +188,7 @@ export default function ChallengeModal({
               >
                 {challenge.difficulty}
               </span>
-              <span className="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950/60 text-cyan-400 border border-cyan-800/40">
+              <span className="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/10 text-amber-200 border border-amber-300/20">
                 Level {challenge.level}
               </span>
               <span className="text-xs text-slate-400 font-mono ml-auto">
@@ -240,7 +240,7 @@ export default function ChallengeModal({
           {challenge.fileUrl && (
             <div className="p-3 rounded-lg bg-slate-800/40 border border-slate-700/60 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Download className="w-4 h-4 text-cyan-400" />
+                <Download className="w-4 h-4 text-amber-300" />
                 <span className="text-xs font-mono text-slate-200">
                   {challenge.fileName || "challenge_asset.zip"}
                 </span>
@@ -253,7 +253,7 @@ export default function ChallengeModal({
               <a
                 href={challenge.fileUrl}
                 download
-                className="px-3 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-mono transition"
+                className="px-3 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 border border-amber-300/20 text-amber-200 text-xs font-mono transition"
               >
                 Download File
               </a>
@@ -338,7 +338,7 @@ export default function ChallengeModal({
             <button
               type="submit"
               disabled={submitting || challenge.isSolved || challenge.eventEnded || !flag.trim()}
-              className="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-mono text-sm font-semibold transition shadow-[0_0_12px_rgba(16,185,129,0.2)]"
+              className="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-mono text-sm font-semibold transition shadow-[0_0_12px_rgba(251,191,36,0.16)]"
             >
               {challenge.eventEnded ? "Event Ended" : submitting ? "Checking..." : challenge.isSolved ? "Solved" : "Submit Flag"}
             </button>

@@ -320,7 +320,7 @@ export default function TeamsPage() {
               <div className="p-6 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-3">
-                    <LogIn className="w-5 h-5 text-cyan-400" />
+                    <LogIn className="w-5 h-5 text-amber-300" />
                     <h3 className="font-mono font-bold text-base text-white">Join an Existing Team</h3>
                   </div>
                   <p className="text-xs font-mono text-slate-400 mb-6">
@@ -338,14 +338,14 @@ export default function TeamsPage() {
                         value={joinCodeInput}
                         onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
                         placeholder="e.g. BYTE-8X92"
-                        className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 font-mono text-xs text-white focus:outline-none focus:border-cyan-500 uppercase tracking-wider"
+                        className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 font-mono text-xs text-white focus:outline-none focus:border-amber-300 uppercase tracking-wider"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting || !joinCodeInput.trim()}
-                      className="w-full py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-mono font-bold text-xs transition disabled:opacity-50 mt-14"
+                      className="w-full py-2.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-slate-950 font-mono font-bold text-xs transition disabled:opacity-50 mt-14"
                     >
                       {isSubmitting ? "Joining..." : "Join Squad"}
                     </button>

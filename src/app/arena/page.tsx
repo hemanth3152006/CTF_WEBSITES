@@ -263,7 +263,7 @@ export default function ArenaPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition shrink-0 ${
                   activeCategory === cat
-                    ? "bg-emerald-500 text-slate-950 font-bold shadow-[0_0_12px_rgba(16,185,129,0.25)]"
+                    ? "bg-emerald-500 text-slate-950 font-bold shadow-[0_0_12px_rgba(251,191,36,0.2)]"
                     : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700"
                 }`}
               >
@@ -351,8 +351,8 @@ export default function ArenaPage() {
                     challenge.isPaused
                       ? "bg-amber-950/20 border-amber-500/30 cursor-default"
                       : challenge.isSolved
-                      ? "bg-emerald-950/20 border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.1)]"
-                      : "bg-slate-900/70 border-slate-800 hover:border-emerald-500/40 hover:bg-slate-900 hover:shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+                      ? "bg-emerald-950/20 border-emerald-500/40 shadow-[0_0_15px_rgba(251,191,36,0.08)]"
+                      : "bg-slate-900/70 border-slate-800 hover:border-emerald-500/40 hover:bg-slate-900 hover:shadow-[0_0_15px_rgba(251,191,36,0.08)]"
                   }`}
                 >
                   {challenge.isPaused ? (
@@ -373,7 +373,7 @@ export default function ArenaPage() {
                         >
                           {challenge.difficulty}
                         </span>
-                        <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/60 text-cyan-400 border border-cyan-800/40">
+                        <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-200 border border-amber-300/20">
                           L{challenge.level}
                         </span>
                       </div>

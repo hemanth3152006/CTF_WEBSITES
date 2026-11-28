@@ -62,7 +62,7 @@ export default function LoginPage() {
   const isAdmin = loginMode === "admin";
 
   return (
-    <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#d8f8fa] px-4 py-6 text-white sm:px-8 sm:py-8">
+    <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#fff7df] px-4 py-6 text-white sm:px-8 sm:py-8">
       <a
         href="#login-form"
         className="sr-only z-50 rounded-lg bg-cyan-100 px-4 py-2 font-semibold text-slate-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/40"
@@ -75,14 +75,14 @@ export default function LoginPage() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-36 -right-20 h-[26rem] w-[26rem] rounded-full bg-[#82e6e8]/50 blur-3xl"
+        className="pointer-events-none absolute -bottom-36 -right-20 h-[26rem] w-[26rem] rounded-full bg-[#fbbf24]/20 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(#168b91_0.7px,transparent_0.7px)] [background-size:22px_22px]"
+        className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(#b7791f_0.7px,transparent_0.7px)] [background-size:22px_22px]"
       />
 
-      <section className="login-card relative w-full max-w-[980px] overflow-hidden rounded-[28px] border border-white/10 bg-[#111617] p-5 shadow-[0_35px_100px_rgba(12,46,49,0.28)] sm:rounded-[34px] sm:p-8 lg:min-h-[620px] lg:p-8">
+      <section className="login-card relative w-full max-w-[980px] overflow-hidden rounded-[28px] border border-white/10 bg-[#111617] p-5 shadow-[0_35px_100px_rgba(69,45,5,0.24)] sm:rounded-[34px] sm:p-8 lg:min-h-[620px] lg:p-8">
         <header className="flex items-center justify-between gap-4">
           <Link href="/" translate="no" className="group inline-flex items-center gap-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
             <span className="grid h-10 w-10 grid-cols-2 place-content-center gap-1 rounded-xl border border-cyan-200/20 bg-cyan-300/10 p-2 text-cyan-100 transition group-hover:border-cyan-200/50 group-hover:bg-cyan-300/15">
@@ -132,9 +132,9 @@ export default function LoginPage() {
                   setLoginMode("participant");
                   setError("");
                 }}
-                className={`flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 ${
+                className={`flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${
                   !isAdmin
-                    ? "bg-cyan-200 text-[#092326] shadow-[0_5px_18px_rgba(103,232,249,0.14)]"
+                    ? "bg-amber-200 text-[#241b06] shadow-[0_5px_18px_rgba(251,191,36,0.14)]"
                     : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
                 }`}
               >
@@ -148,9 +148,9 @@ export default function LoginPage() {
                   setLoginMode("admin");
                   setError("");
                 }}
-                className={`flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 ${
+                className={`flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${
                   isAdmin
-                    ? "bg-cyan-200 text-[#092326] shadow-[0_5px_18px_rgba(103,232,249,0.14)]"
+                    ? "bg-amber-200 text-[#241b06] shadow-[0_5px_18px_rgba(251,191,36,0.14)]"
                     : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
                 }`}
               >
@@ -223,7 +223,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="group mt-2 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-200 to-teal-200 px-4 text-sm font-bold text-[#092326] shadow-[0_10px_28px_rgba(45,212,191,0.12)] transition duration-200 hover:-translate-y-0.5 hover:from-cyan-100 hover:to-teal-100 hover:shadow-[0_14px_32px_rgba(45,212,191,0.2)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                className="group mt-2 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-200 to-amber-300 px-4 text-sm font-bold text-[#241b06] shadow-[0_10px_28px_rgba(251,191,36,0.12)] transition duration-200 hover:-translate-y-0.5 hover:from-amber-100 hover:to-amber-200 hover:shadow-[0_14px_32px_rgba(251,191,36,0.2)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-100/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span>{loading ? "Signing you in…" : isAdmin ? "Open Command Center" : "Continue to Arena"}</span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -247,14 +247,14 @@ export default function LoginPage() {
             )}
           </section>
 
-          <aside className="login-hero relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[22px] border border-cyan-100/[0.12] bg-[#082c30] p-6 sm:min-h-[430px] sm:p-8 lg:min-h-[460px] lg:p-8">
+          <aside className="login-hero relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[22px] border border-cyan-100/[0.12] bg-[#33260c] p-6 sm:min-h-[430px] sm:p-8 lg:min-h-[460px] lg:p-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,rgba(25,190,185,0.42),transparent_58%),radial-gradient(ellipse_at_85%_12%,rgba(103,232,249,0.12),transparent_42%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,rgba(245,158,11,0.32),transparent_58%),radial-gradient(ellipse_at_85%_12%,rgba(251,191,36,0.12),transparent_42%)]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:linear-gradient(rgba(196,250,247,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(196,250,247,0.18)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+              className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:linear-gradient(rgba(253,230,138,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(253,230,138,0.18)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
             />
 
             <div className="relative z-10 flex items-center justify-between gap-3">
@@ -288,14 +288,14 @@ export default function LoginPage() {
                   className="absolute h-36 w-36 rounded-full bg-cyan-300/20 blur-3xl"
                 />
                 <div className="absolute inset-4 rounded-full border border-dashed border-cyan-100/25" />
-                <div className="relative grid h-24 w-24 place-items-center rounded-[28px] border border-cyan-100/25 bg-gradient-to-br from-cyan-100/20 to-teal-300/[0.06] shadow-[0_0_55px_rgba(45,212,191,0.2)] backdrop-blur-md sm:h-28 sm:w-28">
-                  <Aperture aria-hidden="true" className="h-12 w-12 text-cyan-100 drop-shadow-[0_0_18px_rgba(165,243,252,0.7)] sm:h-14 sm:w-14" strokeWidth={1.2} />
+                <div className="relative grid h-24 w-24 place-items-center rounded-[28px] border border-cyan-100/25 bg-gradient-to-br from-cyan-100/20 to-teal-300/[0.06] shadow-[0_0_55px_rgba(251,191,36,0.2)] backdrop-blur-md sm:h-28 sm:w-28">
+                  <Aperture aria-hidden="true" className="h-12 w-12 text-cyan-100 drop-shadow-[0_0_18px_rgba(253,230,138,0.7)] sm:h-14 sm:w-14" strokeWidth={1.2} />
                 </div>
-                <div className="absolute -left-1 top-9 flex items-center gap-2 rounded-xl border border-white/10 bg-[#0b3438]/90 px-3 py-2 text-[9px] font-medium tracking-wide text-cyan-50/80 shadow-xl backdrop-blur">
+                <div className="absolute -left-1 top-9 flex items-center gap-2 rounded-xl border border-white/10 bg-[#3d2e10]/90 px-3 py-2 text-[9px] font-medium tracking-wide text-cyan-50/80 shadow-xl backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full bg-teal-200" />
                   RECON
                 </div>
-                <div className="absolute -right-3 bottom-10 flex items-center gap-2 rounded-xl border border-white/10 bg-[#0b3438]/90 px-3 py-2 text-[9px] font-medium tracking-wide text-cyan-50/80 shadow-xl backdrop-blur">
+                <div className="absolute -right-3 bottom-10 flex items-center gap-2 rounded-xl border border-white/10 bg-[#3d2e10]/90 px-3 py-2 text-[9px] font-medium tracking-wide text-cyan-50/80 shadow-xl backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-200" />
                   CRYPTO
                 </div>

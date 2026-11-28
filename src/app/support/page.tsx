@@ -83,7 +83,7 @@ export default function SupportPage() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-2">
-            <LifeBuoy className="w-5 h-5 text-cyan-400" />
+            <LifeBuoy className="w-5 h-5 text-amber-300" />
             <h1 className="text-2xl sm:text-3xl font-extrabold font-mono text-white">SUPPORT DESK</h1>
           </div>
           <p className="text-xs sm:text-sm font-mono text-slate-400">
@@ -96,16 +96,16 @@ export default function SupportPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-6">
           <form onSubmit={handleSubmit} className="p-6 rounded-xl bg-slate-900/70 border border-slate-800 space-y-4 h-fit">
-            <h2 className="font-mono font-bold text-white flex items-center gap-2"><Send className="w-4 h-4 text-cyan-400" /> Raise a Ticket</h2>
+            <h2 className="font-mono font-bold text-white flex items-center gap-2"><Send className="w-4 h-4 text-amber-300" /> Raise a Ticket</h2>
             <div>
               <label className="block text-xs font-mono text-slate-300 mb-1">Subject</label>
-              <input required maxLength={120} value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="e.g. Challenge file is unavailable" className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-cyan-500" />
+              <input required maxLength={120} value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="e.g. Challenge file is unavailable" className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-amber-300" />
             </div>
             <div>
               <label className="block text-xs font-mono text-slate-300 mb-1">What do you need help with?</label>
-              <textarea required maxLength={2000} rows={7} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Describe the issue clearly..." className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-cyan-500 resize-none" />
+              <textarea required maxLength={2000} rows={7} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Describe the issue clearly..." className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-amber-300 resize-none" />
             </div>
-            <button disabled={submitting} className="w-full py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono font-bold text-xs transition disabled:opacity-50">
+            <button disabled={submitting} className="w-full py-2.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-slate-950 font-mono font-bold text-xs transition disabled:opacity-50">
               {submitting ? "Raising Ticket..." : "Raise Support Ticket"}
             </button>
           </form>
@@ -120,7 +120,7 @@ export default function SupportPage() {
                   <article key={ticket.id} className="rounded-lg border border-slate-800 bg-slate-950/70 p-4">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="font-bold text-sm text-white">{ticket.subject}</h3>
-                      <span className={`inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-1 rounded border ${ticket.status === "RESOLVED" ? "text-emerald-300 border-emerald-500/40 bg-emerald-500/10" : ticket.status === "IN_PROGRESS" ? "text-amber-300 border-amber-500/40 bg-amber-500/10" : "text-cyan-300 border-cyan-500/40 bg-cyan-500/10"}`}>
+                      <span className={`inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-1 rounded border ${ticket.status === "RESOLVED" ? "text-emerald-300 border-emerald-500/40 bg-emerald-500/10" : ticket.status === "IN_PROGRESS" ? "text-amber-300 border-amber-500/40 bg-amber-500/10" : "text-slate-300 border-slate-500/40 bg-slate-500/10"}`}>
                         {ticket.status === "RESOLVED" ? <CheckCircle2 className="w-3 h-3" /> : <Clock3 className="w-3 h-3" />}
                         {statusLabel[ticket.status]}
                       </span>

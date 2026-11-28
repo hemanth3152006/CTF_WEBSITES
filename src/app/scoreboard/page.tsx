@@ -46,7 +46,7 @@ interface Category {
   color: string;
 }
 
-const categoryColors = ["#39ff14", "#00f0ff", "#ff20f0", "#fff500", "#ffad38", "#9b7cff"];
+const categoryColors = ["#fbbf24", "#f59e0b", "#d97706", "#fcd34d", "#b45309", "#d6a64b"];
 
 export default function ScoreboardPage() {
   const [scoreboard, setScoreboard] = useState<ScoreboardTeam[]>([]);
@@ -105,12 +105,12 @@ export default function ScoreboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#101827] text-slate-100 font-mono">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-mono">
       <Navbar />
       <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="flex flex-col gap-5 border-b border-slate-800/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="text-2xl font-black tracking-wider text-[#39ff14] sm:text-3xl">LEADERBOARD</h1>
+            <h1 className="text-2xl font-black tracking-wider text-amber-300 sm:text-3xl">LEADERBOARD</h1>
             <p className="mt-2 text-xs tracking-wide text-slate-500">
               Real-time competitive metrics evaluation context
             </p>
@@ -120,7 +120,7 @@ export default function ScoreboardPage() {
               <button
                 key={item}
                 onClick={() => setRange(item)}
-                className={`px-4 py-2 transition ${range === item ? "bg-[#39ff14] font-bold text-slate-950" : "bg-[#080b13] text-slate-500 hover:text-white"}`}
+                className={`px-4 py-2 transition ${range === item ? "bg-amber-300 font-bold text-slate-950" : "bg-slate-900 text-slate-500 hover:text-white"}`}
               >
                 {item}
               </button>
@@ -136,7 +136,7 @@ export default function ScoreboardPage() {
         </header>
 
         {eventData?.isFrozen && (
-          <div className="mt-5 flex items-center gap-2 border border-cyan-500/30 bg-cyan-950/30 p-3 text-xs text-cyan-300">
+          <div className="mt-5 flex items-center gap-2 border border-amber-300/20 bg-amber-300/[0.06] p-3 text-xs text-amber-200">
             <Snowflake className="h-4 w-4" /> SCOREBOARD FROZEN BY EVENT ORGANIZERS
           </div>
         )}
@@ -147,9 +147,9 @@ export default function ScoreboardPage() {
         )}
 
         <section className="mt-6 grid gap-4 md:grid-cols-3">
-          <MetricCard label="TOTAL USER'S" value={totalUsers} icon={<Users />} color="lime" />
-          <MetricCard label="TOTAL CHALLENGES" value={challengeCount} icon={<Flag />} color="cyan" />
-          <MetricCard label="TOTAL TEAM'S" value={scoreboard.length} icon={<Users />} color="pink" />
+          <MetricCard label="TOTAL USER'S" value={totalUsers} icon={<Users />} color="gold" />
+          <MetricCard label="TOTAL CHALLENGES" value={challengeCount} icon={<Flag />} color="neutral" />
+          <MetricCard label="TOTAL TEAM'S" value={scoreboard.length} icon={<Users />} color="bronze" />
         </section>
 
         <section className="mt-5 grid gap-5 lg:grid-cols-2">
@@ -178,12 +178,12 @@ export default function ScoreboardPage() {
           <div className="border border-slate-800 bg-[#090c14] p-5">
             <div className="flex items-center justify-between">
               <PanelTitle>LIVE SERVER TELEMETRY</PanelTitle>
-              <span className="rounded-full bg-green-950/80 px-3 py-1 text-[10px] text-[#39ff14]">
-                <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-red-500" /> Live
+              <span className="rounded-full border border-amber-300/20 bg-amber-300/[0.06] px-3 py-1 text-[10px] text-amber-200">
+                <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-amber-300" /> Live
               </span>
             </div>
             <div className="mt-8 flex items-center justify-center gap-10 sm:gap-16">
-              <div className="relative h-28 w-28 rounded-full" style={{ background: "conic-gradient(#00f0ff 0 20%, #151c2b 20% 100%)" }}>
+              <div className="relative h-28 w-28 rounded-full" style={{ background: "conic-gradient(#fbbf24 0 20%, #1e293b 20% 100%)" }}>
                 <div className="absolute inset-3 flex flex-col items-center justify-center rounded-full bg-[#090c14]">
                   <strong className="text-base text-white">20%</strong>
                   <span className="mt-1 text-[8px] text-slate-600">CPU/RAM</span>
@@ -193,9 +193,9 @@ export default function ScoreboardPage() {
                 <div className="border border-slate-800 bg-black/40 px-4 py-3">
                   <span className="block text-[10px] text-slate-400">LIVE VISITORS</span>
                   <strong className="mt-2 block text-xl text-white">{Math.max(totalUsers, scoreboard.length)}</strong>
-                  <span className="text-[10px] text-[#39ff14]">active streams</span>
+                  <span className="text-[10px] text-amber-300">active streams</span>
                 </div>
-                <p className="mt-3 text-[10px] text-slate-400">Latency: <b className="text-[#39ff14]">14ms</b> &nbsp;|&nbsp; Load: <b className="text-cyan-400">Optimal</b></p>
+                <p className="mt-3 text-[10px] text-slate-400">Latency: <b className="text-amber-300">14ms</b> &nbsp;|&nbsp; Load: <b className="text-slate-300">Optimal</b></p>
               </div>
             </div>
           </div>
@@ -205,11 +205,11 @@ export default function ScoreboardPage() {
           <PanelTitle>TOP 10 PLAYER SCORE PROGRESSION TRACE</PanelTitle>
           <div className="mt-4 h-44 w-full overflow-hidden">
             <svg viewBox="0 0 1000 170" preserveAspectRatio="none" className="h-full w-full">
-              {[25, 55, 85, 115, 145].map((y) => <line key={y} x1="0" y1={y} x2="1000" y2={y} stroke="#151c2b" strokeWidth="1" />)}
-              {tracePoints.length > 1 && <polyline points={tracePoints.join(" ")} fill="none" stroke="#39ff14" strokeWidth="2" />}
+              {[25, 55, 85, 115, 145].map((y) => <line key={y} x1="0" y1={y} x2="1000" y2={y} stroke="#1e293b" strokeWidth="1" />)}
+              {tracePoints.length > 1 && <polyline points={tracePoints.join(" ")} fill="none" stroke="#fbbf24" strokeWidth="2" />}
               {tracePoints.map((point) => {
                 const [x, y] = point.split(",");
-                return <circle key={point} cx={x} cy={y} r="3" fill="#39ff14" />;
+                return <circle key={point} cx={x} cy={y} r="3" fill="#fbbf24" />;
               })}
             </svg>
           </div>
@@ -217,7 +217,7 @@ export default function ScoreboardPage() {
 
         <section className="mt-5 overflow-hidden border border-slate-800 bg-[#090c14]">
           <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-            <h2 className="text-sm font-bold tracking-wider text-[#39ff14]">TEAM RANKINGS</h2>
+            <h2 className="text-sm font-bold tracking-wider text-amber-300">TEAM RANKINGS</h2>
             <span className="text-[10px] text-slate-600">Updated {lastUpdated.toLocaleTimeString()}</span>
           </div>
           <div className="overflow-x-auto">
@@ -234,7 +234,7 @@ export default function ScoreboardPage() {
                     <td className="px-5 py-3"><span className="font-bold text-white">{team.teamName}</span><span className="ml-3 text-[10px] text-slate-600">{team.members.join(", ")}</span></td>
                     <td className="px-5 py-3 text-slate-400">{team.solves[0]?.category || "—"}</td>
                     <td className="px-5 py-3 text-center text-slate-300">{team.solveCount}</td>
-                    <td className="px-5 py-3 text-right font-black text-[#39ff14]">{team.points}</td>
+                    <td className="px-5 py-3 text-right font-black text-amber-300">{team.points}</td>
                   </tr>
                 ))}
               </tbody>
@@ -247,11 +247,15 @@ export default function ScoreboardPage() {
 }
 
 function PanelTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-xs font-black tracking-widest text-[#39ff14]">{children}</h2>;
+  return <h2 className="text-xs font-black tracking-widest text-amber-300">{children}</h2>;
 }
 
-function MetricCard({ label, value, icon, color }: { label: string; value: number; icon: React.ReactNode; color: "lime" | "cyan" | "pink" }) {
-  const styles = { lime: ["#39ff14", "bg-green-950/50"], cyan: ["#00f0ff", "bg-cyan-950/50"], pink: ["#ff20f0", "bg-fuchsia-950/50"] }[color];
+function MetricCard({ label, value, icon, color }: { label: string; value: number; icon: React.ReactNode; color: "gold" | "neutral" | "bronze" }) {
+  const styles = {
+    gold: ["#fbbf24", "bg-amber-400/10"],
+    neutral: ["#94a3b8", "bg-slate-400/10"],
+    bronze: ["#d97706", "bg-amber-700/10"],
+  }[color];
   return (
     <div className="flex items-center gap-4 border border-slate-800 border-l-4 bg-[#090c14] px-5 py-6" style={{ borderLeftColor: styles[0] }}>
       <div className={`rounded-lg p-3 ${styles[1]}`} style={{ color: styles[0] }}>{icon}</div>

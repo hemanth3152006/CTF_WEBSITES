@@ -111,11 +111,11 @@ export default function CountdownTimer() {
   }
 
   return (
-    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 font-mono text-sm font-semibold tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.15)]">
-      <Clock className="w-4 h-4 animate-pulse text-emerald-400" />
+    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-950/40 border border-amber-300/30 text-amber-100 font-mono text-sm font-semibold tracking-wider shadow-[0_0_15px_rgba(251,191,36,0.12)]">
+      <Clock className="w-4 h-4 animate-pulse text-amber-200" />
       <span>{formattedTime}</span>
       {timerData.isFrozen && (
-        <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">
+        <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/[0.08] text-amber-100 border border-amber-200/20">
           ❄️ FROZEN
         </span>
       )}

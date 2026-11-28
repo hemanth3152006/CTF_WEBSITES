@@ -76,7 +76,7 @@ export default function Navbar() {
       ];
 
   return (
-    <header className="sticky top-0 z-50 w-full overflow-x-clip border-b border-cyan-400/10 bg-[#080b14]/85 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full overflow-x-clip border-b border-amber-200/10 bg-[#080b14]/85 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 min-w-0 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand / Logo */}
         <Link href={isAdmin ? "/admin" : "/"} className="group flex shrink-0 items-center gap-2.5">
@@ -84,7 +84,7 @@ export default function Navbar() {
             className={`rounded-lg border p-2 transition shadow-lg ${
               isAdmin
                 ? "bg-amber-300/10 border-amber-200/25 text-amber-100 group-hover:border-amber-100 shadow-[0_0_16px_rgba(251,191,36,0.16)]"
-                : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 group-hover:border-emerald-400 shadow-[0_0_16px_rgba(57,255,20,0.18)]"
+                : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 group-hover:border-emerald-400 shadow-[0_0_16px_rgba(251,191,36,0.12)]"
             }`}
           >
             {isAdmin ? <Shield className="w-5 h-5" /> : <Terminal className="w-5 h-5 group-hover:scale-105 transition" />}
@@ -125,7 +125,7 @@ export default function Navbar() {
                   isActive
                     ? isSpecialAdmin
                       ? "bg-amber-200/[0.1] text-amber-100 border border-amber-200/25 shadow-[0_0_12px_rgba(251,191,36,0.14)] font-bold"
-                        : "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-[0_0_12px_rgba(57,255,20,0.16)] font-bold"
+                        : "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-[0_0_12px_rgba(251,191,36,0.12)] font-bold"
                     : isSpecialAdmin
                     ? "text-amber-100/75 hover:bg-amber-200/[0.06] border border-amber-200/10 font-semibold"
                     : "text-slate-300 hover:text-white hover:bg-slate-900 border border-transparent"
@@ -193,7 +193,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/register"
-                className="px-3.5 py-1.5 text-xs font-mono font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.3)] transition"
+                className="px-3.5 py-1.5 text-xs font-mono font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-[0_0_12px_rgba(251,191,36,0.18)] transition"
               >
                 Register Team
               </Link>
